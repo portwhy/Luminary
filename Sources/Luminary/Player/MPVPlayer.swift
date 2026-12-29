@@ -13,6 +13,8 @@ final class MPVPlayer {
     private(set) var isBuffering = true
     private(set) var cachedUntil: Double = 0
     private(set) var volume: Double = 100
+    /// Extra gain in dB for quiet videos, picked in the Audio menu. Never saved: it ends when the player closes.
+    private(set) var volumeBoost: Double = 0
     private(set) var isMuted = false
     private(set) var audioTracks: [MPVTrack] = []
     private(set) var subtitleTracks: [MPVTrack] = []
@@ -46,7 +48,7 @@ final class MPVPlayer {
 
     init() {
         let saved = UserDefaults.standard.double(forKey: Self.volumeKey)
-        volume = min(saved > 0 ? saved : 100, Double(Preferences.shared.volumeLimit))
+        volume = min(saved > 0 ? saved : 100, 100)
         subtitleScale = Preferences.shared.subtitleScale
     }
 
@@ -105,7 +107,9 @@ final class MPVPlayer {
             ("load-context-menu", "no"),
             ("audio-client-name", "Luminary"),
             ("volume", String(Int(volume))),
-            ("volume-max", String(preferences.volumeLimit)),
+            ("volume-max", "100"),
+            ("volume-gain-max", "18"),
+            ("volume-gain", String(volumeBoost)),
             ("deband", preferences.deband ? "yes" : "no"),
         ]
         // HDR: by default mpv drives the display in HDR (EDR) for HDR video; "Always SDR" tone-maps instead.
@@ -201,11 +205,16 @@ final class MPVPlayer {
     }
 
     func setVolume(_ value: Double) {
-        let clamped = min(max(value, 0), Double(Preferences.shared.volumeLimit))
+        let clamped = min(max(value, 0), 100)
         volume = clamped
         core?.setDouble("volume", clamped)
         UserDefaults.standard.set(clamped, forKey: Self.volumeKey)
         if isMuted && clamped > 0 { setMuted(false) }
+    }
+
+    func setVolumeBoost(_ decibels: Double) {
+        volumeBoost = decibels
+        core?.setDouble("volume-gain", decibels)
     }
 
     func setMuted(_ muted: Bool) {

@@ -160,7 +160,6 @@ final class Preferences {
     var resumeMode = Stored.enumValue("resumeMode", ResumeMode.resume) { didSet { Stored.set(resumeMode.rawValue, "resumeMode") } }
     var defaultSpeed = Stored.double("defaultSpeed", 1.0) { didSet { Stored.set(defaultSpeed, "defaultSpeed") } }
     var controlsHideDelay = Stored.double("controlsHideDelay", 2.5) { didSet { Stored.set(controlsHideDelay, "controlsHideDelay") } }
-    var volumeLimit = Stored.int("volumeLimit", 130) { didSet { Stored.set(volumeLimit, "volumeLimit") } }
 
     // MARK: Audio & subtitles
 

@@ -33,6 +33,7 @@ Luminary is free, open source, and not affiliated with the Jellyfin project.
 - mpv player: direct play first, with transcoding at the quality you pick when needed
 - Audio and subtitle tracks with Jellyfin's labels and defaults, subtitle timing and size, ASS styling
 - Remembers your audio and subtitle choices for each series, so the next episode starts the way you left it
+- Volume boost for quiet movies, in the player's Audio menu
 - Skip Intro / Credits (Jellyfin 10.10+ with a segment plugin such as Intro Skipper), chapters, Up Next autoplay
 - Media keys and AirPods controls, playback stats panel, trackpad scrubbing
 - Optional glass window background (View → Glass Background, ⌃⌘G)

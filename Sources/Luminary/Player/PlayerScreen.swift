@@ -448,8 +448,19 @@ struct PlayerOverlay: View {
                 }
             }
             .pickerStyle(.inline)
+
+            Picker("Volume Boost", selection: Binding(
+                get: { player.volumeBoost },
+                set: { player.setVolumeBoost($0) }
+            )) {
+                Text("Off").tag(0.0)
+                Text("Low (+6 dB)").tag(6.0)
+                Text("Medium (+12 dB)").tag(12.0)
+                Text("High (+18 dB, may distort)").tag(18.0)
+            }
+            .pickerStyle(.inline)
         } label: {
-            Image(systemName: "waveform")
+            Image(systemName: player.volumeBoost > 0 ? "waveform.badge.plus" : "waveform")
         }
         .menuStyle(.button)  // a button-style menu, so the icon follows the player's text size and hover style
         .menuIndicator(.hidden)

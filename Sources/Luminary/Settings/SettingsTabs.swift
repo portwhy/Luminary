@@ -195,14 +195,8 @@ struct PlaybackSettings: View {
                 Picker("Hide controls after", selection: $preferences.controlsHideDelay) {
                     ForEach([1.5, 2.5, 4.0, 6.0], id: \.self) { Text(String(format: "%g seconds", $0)).tag($0) }
                 }
-                Picker("Maximum volume", selection: $preferences.volumeLimit) {
-                    ForEach([100, 130, 150], id: \.self) { Text("\($0) %").tag($0) }
-                }
             } header: {
                 Text("Controls")
-            } footer: {
-                Text("Volume above 100 % boosts quiet videos (↑ key). It can distort loud ones.")
-                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
