@@ -6,6 +6,20 @@
     <link>https://github.com/portwhy/Luminary</link>
     <!-- releases (newest first) -->
     <item>
+      <title>Luminary 0.3.1</title>
+      <pubDate>Tue, 29 Dec 2026 01:12:43 GMT</pubDate>
+      <sparkle:version>11</sparkle:version>
+      <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/portwhy/Luminary/releases/tag/v0.3.1</sparkle:fullReleaseNotesLink>
+      <description sparkle:format="plain-text"><![CDATA[Early access. A small update for quiet movies.
+
+ What's new
+- Volume Boost in the player's Audio menu: Low (+6 dB), Medium (+12 dB) or High (+18 dB). It turns off when you close the player, and High can distort loud scenes.
+- The volume slider and ↑ now stop at 100 %, so you can't turn it up past that by accident. This replaces the Maximum volume setting.]]></description>
+      <enclosure url="https://github.com/portwhy/Luminary/releases/download/v0.3.1/Luminary-0.3.1.dmg" sparkle:edSignature="p7RsxnRVDKL09Gs/9QDMJ+Bn4WGTI+Qe2JL/lMn7pfuvO1Ht9alAfyK8r7AC2ye6APnyBhtl+SMWAhs17FqwAg==" length="18134227" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Luminary 0.3.0</title>
       <pubDate>Tue, 03 Nov 2026 22:18:22 GMT</pubDate>
       <sparkle:version>10</sparkle:version>
